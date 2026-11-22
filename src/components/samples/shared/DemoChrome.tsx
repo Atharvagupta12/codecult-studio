@@ -1,13 +1,22 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { TIERS, buildThisMessage } from "@/data/samples";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { TIERS, buildThisMessage, type SampleSite } from "@/data/samples";
 import { waLink } from "@/lib/site";
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { useDemo } from "./DemoProvider";
+import { getFamily, nicheWord, sampleHref } from "./siblings/family";
+import { markPeekDone, markSeen, useSeen } from "./siblings/memory";
+import { FlipLabel, NudgeGlow, NudgeTip, useNudge } from "./siblings/Nudge";
+import { SwatchFan } from "./siblings/parts";
+import { PeekCard, usePeek } from "./siblings/Peek";
+import { PortalOverlay, type PortalState } from "./siblings/Portal";
+import { SiblingsTray } from "./siblings/SiblingsTray";
+import { UpNext } from "./siblings/UpNext";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -53,8 +62,70 @@ export function DemoChrome({ tourItems }: { tourItems: TourItem[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [current, close]);
 
+  /* ── Other designs in the same niche ── */
+  const family = useMemo(() => getFamily(sample), [sample]);
+  const others = useMemo(() => family.filter((f) => f.slug !== sample.slug), [family, sample.slug]);
+  const hasFamily = others.length > 0;
+  const seen = useSeen();
+  const lenis = useLenis();
+  const [tray, setTray] = useState(false);
+  const [trayUsed, setTrayUsed] = useState(false);
+  const [portal, setPortal] = useState<PortalState>(null);
+  const [peek, dismissPeek] = usePeek(sample, tour || tray || !!current || !!portal);
+  const nudge = useNudge(tour || tray || !!current || !!portal || peek, trayUsed || !hasFamily);
+
+  useEffect(() => markSeen(sample.slug), [sample.slug]);
+
+  const prefetchFamily = useCallback(() => others.forEach((o) => router.prefetch(sampleHref(o))), [others, router]);
+
+  const openTray = useCallback(() => {
+    setTour(false);
+    setTray(true);
+    setTrayUsed(true);
+    dismissPeek();
+    markPeekDone(sample.niche);
+    prefetchFamily();
+  }, [setTour, dismissPeek, sample.niche, prefetchFamily]);
+  const closeTray = useCallback(() => setTray(false), []);
+
+  // Freeze the page behind the tray
+  useEffect(() => {
+    if (!tray) return;
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [tray, lenis]);
+
+  /** The "door": grow the tapped preview to full screen, then open the next sample under it. */
+  const go = useCallback(
+    (to: SampleSite, from: HTMLElement | null) => {
+      setPortal({ to, rect: from?.getBoundingClientRect() ?? null });
+      setTimeout(() => {
+        lenis?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
+        router.push(sampleHref(to));
+      }, 620);
+    },
+    [lenis, router],
+  );
+
+  // Once we've moved on (or if loading stalls), drop the overlay so "Back" returns to a clean page
+  useEffect(() => {
+    if (!portal) return;
+    const stall = setTimeout(() => setPortal(null), 6000);
+    return () => {
+      clearTimeout(stall);
+      setTray(false);
+      setPortal(null);
+    };
+  }, [portal]);
+
   return (
     <div className="font-sans">
+      {hasFamily && <UpNext current={sample} family={family} seen={seen} onGo={go} onCompare={openTray} onNear={prefetchFamily} />}
+
+      {hasFamily && <PeekCard show={peek} current={sample} others={others} onOpen={openTray} onDismiss={dismissPeek} />}
+      {hasFamily && <SiblingsTray open={tray} current={sample} family={family} seen={seen} onClose={closeTray} onGo={go} />}
+      <PortalOverlay state={portal} />
       {/* ── Tour panel ── */}
       <AnimatePresence>
         {tour && (
@@ -101,33 +172,86 @@ export function DemoChrome({ tourItems }: { tourItems: TourItem[] }) {
         className="fixed inset-x-3 bottom-3 z-[70] flex justify-center sm:bottom-5"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="flex w-full max-w-[640px] items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0908]/90 p-1.5 text-[#F3EEE6] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+        <div className="flex w-full max-w-[720px] items-center gap-1 rounded-full border border-white/10 bg-[#0A0908]/90 p-1.5 text-[#F3EEE6] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:gap-1.5">
           <Link
             href="/#work"
             aria-label="Back to CodeCult Studio"
-            className="group flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/15 pl-3 pr-3 text-[13px] font-semibold text-[#F3EEE6] transition-colors hover:border-white/35 sm:pr-4"
+            className="group flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/15 text-[13px] font-semibold text-[#F3EEE6] transition-colors hover:border-white/35 sm:w-auto sm:pl-3 sm:pr-4"
           >
             <svg viewBox="0 0 24 24" className="size-4 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M11 6l-6 6 6 6" />
             </svg>
-            <span className="grid size-6 place-items-center rounded-full bg-[#FF5A1F] text-[#0A0908]">
+            <span className="hidden size-6 place-items-center rounded-full bg-[#FF5A1F] text-[#0A0908] sm:grid">
               <span className="font-serif text-[15px] italic leading-none">c</span>
             </span>
             <span className="hidden md:inline">CodeCult</span>
           </Link>
-          <div className="min-w-0 flex-1 pl-1.5 leading-tight">
-            <p className="truncate font-mono text-[9px] uppercase tracking-[0.16em] text-[#F3EEE6]/45">
-              <span className="hidden lg:inline">Sample · </span>
-              {sample.tier}
-            </p>
-            <p className="truncate">
-              <span className="font-serif text-[20px]">{tier.price}</span>
-              <span className="hidden text-[12px] text-[#F3EEE6]/50 sm:inline"> · live in {tier.days} days</span>
-            </p>
-          </div>
+          {hasFamily ? (
+            /* Price doubles as the door to the other designs in this niche */
+            <div className="relative min-w-0 flex-1">
+            <NudgeTip show={nudge.tip} count={nudge.count} current={sample} others={others} onOpen={openTray} />
+            <button
+              type="button"
+              onClick={() => (tray ? closeTray() : openTray())}
+              aria-expanded={tray}
+              aria-haspopup="dialog"
+              aria-label={`${sample.tier} ${tier.price}. Compare ${family.length} ${nicheWord(sample)} designs`}
+              className={`group relative flex h-11 w-full items-center gap-2 rounded-full pl-1.5 pr-1 text-left ring-1 transition-colors sm:gap-2.5 sm:pl-2 sm:pr-3 sm:ring-0 ${
+                tray ? "bg-white/10 ring-white/20" : "bg-white/[0.05] ring-white/10 hover:bg-white/[0.08] sm:bg-transparent"
+              }`}
+            >
+              <NudgeGlow count={nudge.count} />
+              <SwatchFan others={others} open={tray} nudge={nudge.count} />
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-[#F3EEE6]/45">
+                  {/* Phones: flips between the tier and "+2 more" so the button explains itself */}
+                  <span className="sm:hidden">
+                    <FlipLabel
+                      active={!tray}
+                      a={sample.tier}
+                      b={<span className="text-ember">See all {family.length} ▴</span>}
+                    />
+                  </span>
+                  <span className="hidden truncate sm:block">
+                    {sample.tier} · <span className="text-ember/90">{family.length} designs</span>
+                  </span>
+                </span>
+                <span className="block truncate">
+                  <span className="font-serif text-[19px] sm:text-[20px]">{tier.price}</span>
+                </span>
+              </span>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden
+                className={`hidden size-3.5 shrink-0 text-[#F3EEE6]/45 transition-transform duration-500 sm:block ${tray ? "rotate-180" : "group-hover:-translate-y-0.5"}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.4}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 15 6-6 6 6" />
+              </svg>
+            </button>
+            </div>
+          ) : (
+            <div className="min-w-0 flex-1 pl-1.5 leading-tight">
+              <p className="truncate font-mono text-[9px] uppercase tracking-[0.16em] text-[#F3EEE6]/45">
+                <span className="hidden lg:inline">Sample · </span>
+                {sample.tier}
+              </p>
+              <p className="truncate">
+                <span className="font-serif text-[20px]">{tier.price}</span>
+                <span className="hidden text-[12px] text-[#F3EEE6]/50 sm:inline"> · live in {tier.days} days</span>
+              </p>
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => setTour(!tour)}
+            onClick={() => {
+              setTray(false);
+              setTour(!tour);
+            }}
             aria-pressed={tour}
             className={`flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors sm:px-4 ${
               tour ? "bg-[#F3EEE6] text-[#0A0908]" : "border border-white/15 text-[#F3EEE6] hover:border-white/30"

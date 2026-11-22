@@ -30,6 +30,10 @@ All 12 samples are built and live.
 - `Feature` – wrap any part of a sample in `<Feature id="…" label="…">` so the tour can outline and scroll to it.
 - `useOpenStatus` – live "Open now · till 11 pm" status in Indian time (handles past-midnight closing).
 - `Lightbox` – full-screen photo viewer (arrows, keyboard, swipe) used by aarav-mehta and mehr-bridal.
+- `siblings/` – "other designs in this niche", all driven by `DemoChrome`, no per-sample setup:
+  the price in the demo bar opens a tray with the niche's price ladder (with periodic nudges + a tooltip until it's opened),
+  a once-per-visit peek card after 15 s + 60 % scroll, an "Up next" section after the footer, and the full-screen
+  "door" transition between samples. Family = same `niche` in `src/data/samples.ts`, ordered by tier.
 - `indiaTime` – `useIndiaNow()` (current weekday + minutes in India, for "live now / up next" schedules) and `fmtTime()`.
 
 Buttons that would contact the business (WhatsApp, call) call `useDemo().explain(...)` instead,
