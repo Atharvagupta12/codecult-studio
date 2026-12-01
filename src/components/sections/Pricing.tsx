@@ -1,4 +1,5 @@
 import { SERVICES, TIERS, type Tier } from "@/data/samples";
+import { ALWAYS_INCLUDED as ALWAYS, PRICING_ROWS as ROWS } from "@/data/site-content";
 import { WA, waLink } from "@/lib/site";
 import { SnapCarousel } from "../ui/CarouselDots";
 import { CountUp } from "../ui/CountUp";
@@ -6,23 +7,7 @@ import { ArrowIcon, CheckIcon } from "../ui/icons";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
-type Cell = boolean | string;
-const ROWS: [string, Cell, Cell, Cell][] = [
-  ["Custom UI/UX design", true, true, true],
-  ["Mobile-first & lightning fast", true, true, true],
-  ["WhatsApp button + Google Maps", true, true, true],
-  ["Pages", "1 long page", "Up to 4", "Up to 6"],
-  ["Gallery & customer reviews", false, true, true],
-  ["Scroll animations", false, true, true],
-  ["Smart features (filters, booking, cart…)", false, "1 feature", "Up to 3"],
-  ["Premium motion & page transitions", false, false, true],
-  ["Basic SEO setup", false, false, true],
-  ["Rounds of changes", "2", "2", "2"],
-];
-
 const ORDER: Tier[] = ["Essential", "Signature", "Premium"];
-
-const ALWAYS = ["Custom UI/UX design", "Free hosting, forever", "SSL security (https)", "Works on every phone", "WhatsApp enquiry button", "You own your website"];
 
 export function Pricing() {
   return (

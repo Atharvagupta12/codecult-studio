@@ -4,23 +4,13 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SERVICES } from "@/data/samples";
+import { WA_SETUP_GROUPS as GROUPS } from "@/data/site-content";
 import { WA, waLink } from "@/lib/site";
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from "../ui/icons";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-const GROUPS = [
-  {
-    title: "WhatsApp Business",
-    items: ["Business profile with logo, hours & address", "Product or menu catalogue", "Automatic greeting & away messages", "Quick replies for common questions"],
-  },
-  {
-    title: "Google Business Profile",
-    items: ["Listing on Google Search & Maps", "Photos, timings & services added", "Review link + QR poster for your counter", "Map pin so customers find you"],
-  },
-];
 
 export function WhatsAppSetup() {
   return (

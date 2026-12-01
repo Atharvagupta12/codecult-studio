@@ -3,6 +3,7 @@
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { getSample } from "@/data/samples";
+import { WHY_COMPARE as COMPARE } from "@/data/site-content";
 import { DesktopPreview } from "../hero/NichePreview";
 import { ScaledFrame } from "../hero/ScaledFrame";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -11,13 +12,6 @@ import { CheckIcon } from "../ui/icons";
 import { Wireframe } from "./Wireframe";
 
 const sample = getSample("brew-lane");
-
-const COMPARE: [string, string, string][] = [
-  ["UI/UX design", "Paid separately", "₹0 extra"],
-  ["Development", "Another freelancer", "Same team"],
-  ["Who you talk to", "2–3 people", "One WhatsApp chat"],
-  ["Your design", "A template", "Made for your brand"],
-];
 
 export function WhyUs() {
   return (

@@ -2,19 +2,10 @@
 
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
+import { EXTRA, INCLUDED, PROCESS_STEPS as STEPS } from "@/data/site-content";
 import { CheckIcon } from "../ui/icons";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
-
-const STEPS = [
-  { n: "01", when: "Day 0", title: "Pick a design", text: "Choose a sample you love from the showcase. Not sure which one fits? Tell us about your business and we'll suggest one." },
-  { n: "02", when: "Day 1", title: "Send your details", text: "Share your logo, photos, menu or services, timings and address on WhatsApp. No forms, no tech talk." },
-  { n: "03", when: "Day 2–4", title: "We make it yours", text: "Your name, colours, photos and content go in. You review a live preview and ask for changes. Two rounds are included." },
-  { n: "04", when: "Day 5–7", title: "You go live", text: "We connect your domain, launch on free hosting and walk you through everything. The website is yours." },
-];
-
-const INCLUDED = ["Your name, logo & brand colours", "Your photos, text, menu & prices", "Small layout tweaks within the design", "2 rounds of changes before launch", "Free hosting + SSL security", "WhatsApp button & Google Maps"];
-const EXTRA = ["Pages beyond your tier", "Features not in the sample (payments, logins…)", "Writing your content or professional photoshoots", "Bigger changes after launch", `Domain name (from ₹799)`];
 
 export function Process() {
   const listRef = useRef<HTMLOListElement>(null);

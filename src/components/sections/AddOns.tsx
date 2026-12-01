@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { SERVICES } from "@/data/samples";
+import { ADDONS } from "@/data/site-content";
 import { anton, cormorant, fraunces } from "@/lib/fonts";
 import { WA, waLink } from "@/lib/site";
 import { ArrowUpRightIcon, CheckIcon } from "../ui/icons";
@@ -21,22 +21,22 @@ export function AddOns() {
         </Reveal>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-          <Tile className="md:col-span-2" price={SERVICES.seo} title="SEO setup" text="Titles, descriptions, Google Search Console and a sitemap, so Google understands your business and shows it properly." visual={<SeoVisual />} msg="SEO setup" />
-          <Tile price={SERVICES.logo} title="Logo design" text="A logo that looks great on your signboard, Instagram and menu." visual={<LogoVisual />} msg="Logo design" />
-          <Tile price={SERVICES.poster} title="Posters & thumbnails" text="Offer posts, festival creatives, menus and YouTube thumbnails." visual={<PosterVisual />} msg="Poster / thumbnail design" />
-          <Tile
-            className="md:col-span-2"
-            price={SERVICES.domain}
-            title="Domain setup"
-            text="Want us to handle the domain? We'll buy it in your name and connect it to your website. Domain price depends on the name."
-            visual={<DomainVisual />}
-            msg="Domain setup"
-          />
+          {ADDONS.map((a) => (
+            <Tile key={a.key} className={WIDE.has(a.key) ? "md:col-span-2" : ""} price={a.price} title={a.title} text={a.text} visual={VISUALS[a.key]} msg={a.msg} />
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
+const VISUALS: Record<(typeof ADDONS)[number]["key"], React.ReactNode> = {
+  seo: <SeoVisual />,
+  logo: <LogoVisual />,
+  poster: <PosterVisual />,
+  domain: <DomainVisual />,
+};
+const WIDE = new Set(["seo", "domain"]);
 
 function Tile({ className = "", price, title, text, visual, msg }: { className?: string; price: string; title: string; text: string; visual: React.ReactNode; msg: string }) {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChatPanel } from "@/components/chat/ChatPanel";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/hero/Hero";
@@ -44,6 +45,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <ChatPanel />
     </>
   );
 }

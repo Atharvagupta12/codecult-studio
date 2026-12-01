@@ -1,30 +1,9 @@
+import { ABOUT_CHAPTERS as CHAPTERS, ABOUT_MANIFESTO as MANIFESTO } from "@/data/site-content";
 import { SITE } from "@/lib/site";
 import { ArrowUpRightIcon, SparkIcon } from "../ui/icons";
 import { Reveal } from "../ui/Reveal";
 import { ScrollWords } from "../ui/ScrollWords";
 import { SnapCarousel } from "../ui/CarouselDots";
-
-// The CodeCult story (approved by the founder, Nov 2026).
-const MANIFESTO =
-  "CodeCult started as a community of people who love building for the web. We learned together, shipped projects together and pushed each other to get better. Now we're turning that energy into a studio, so local businesses get the same craft and care that big brands do.";
-
-const CHAPTERS = [
-  {
-    n: "01",
-    title: "The community",
-    text: "CodeCult began as a community of developers and designers who met to learn, share and build things for the web together.",
-  },
-  {
-    n: "02",
-    title: "Building together",
-    text: "Members teamed up on real projects, events and experiments, and learned what separates a good website from a great one.",
-  },
-  {
-    n: "03",
-    title: "The studio",
-    text: "Today we're turning that experience into CodeCult Studio: a focused team designing and building websites for businesses across India.",
-  },
-];
 
 export function About() {
   return (

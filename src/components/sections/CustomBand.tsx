@@ -1,9 +1,8 @@
+import { CUSTOM_IDEAS as IDEAS } from "@/data/site-content";
 import { WA, waLink } from "@/lib/site";
 import { ArrowIcon } from "../ui/icons";
 import { Magnetic } from "../ui/Magnetic";
 import { Reveal, RiseText } from "../ui/Reveal";
-
-const IDEAS = ["Online store", "Booking system", "Restaurant ordering", "Landing page", "Multi-branch business", "Real-estate listings", "Event website", "School / coaching portal"];
 
 export function CustomBand() {
   return (

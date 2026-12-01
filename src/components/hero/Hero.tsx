@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { HERO_NICHES } from "@/data/hero-niches";
 import { TIERS, buildThisMessage } from "@/data/samples";
 import { waLink } from "@/lib/site";
+import { AskBar } from "../chat/AskBar";
 import { ArrowIcon, CheckIcon, WhatsAppIcon } from "../ui/icons";
 import { Magnetic } from "../ui/Magnetic";
 import { DesktopPreview, MobilePreview } from "./NichePreview";
@@ -177,6 +178,15 @@ export function Hero() {
               <WhatsAppIcon className="size-6 text-wa sm:size-5" />
               <span className="hidden sm:inline">Chat on WhatsApp</span>
             </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: EASE, delay: 0.6 }}
+            className="mt-3 w-full sm:mt-4"
+          >
+            <AskBar />
           </motion.div>
         </div>
 

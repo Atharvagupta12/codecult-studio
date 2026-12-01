@@ -1,8 +1,8 @@
 export const SITE = {
   name: "CodeCult Studio",
   whatsapp: "916262866192",
-  instagram: "https://www.instagram.com/code_cult_/",
-  instagramHandle: "@code_cult_",
+  instagram: "https://www.instagram.com/codecult.studio/",
+  instagramHandle: "@codecult.studio",
   location: "Based in Indore · Working across India",
 } as const;
 
