@@ -237,7 +237,8 @@ function Options({ options, flow, onLink }: { options: Option[]; flow: Flow | nu
         const base = `inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-left text-[13.5px] leading-snug transition-colors ${cls}`;
         const anim = { variants: { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } } };
         if (o.href) {
-          const external = !o.href.startsWith("#");
+          // "#…" scrolls this page, "/…" opens a page of this site, http(s) opens a new tab
+          const external = /^https?:/.test(o.href);
           return (
             <motion.a
               key={o.label}
@@ -246,7 +247,7 @@ function Options({ options, flow, onLink }: { options: Option[]; flow: Flow | nu
               target={external ? "_blank" : undefined}
               rel={external ? "noopener" : undefined}
               onClick={(e) => {
-                if (external) return;
+                if (!o.href!.startsWith("#")) return;
                 e.preventDefault();
                 onLink(o);
               }}

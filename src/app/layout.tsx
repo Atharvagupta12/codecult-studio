@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { geist, geistMono, instrument } from "@/lib/fonts";
+import { Analytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SEO, SITE_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <SmoothScroll>{children}</SmoothScroll>
         <div aria-hidden className="grain" />
+        <Analytics />
       </body>
     </html>
   );

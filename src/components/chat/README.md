@@ -29,6 +29,8 @@ suits, and its features, mirrored from each sample's "What's included" tour).
   → sample cards → "Order X" (business name, city) → WhatsApp.
 - **Custom website**: 7 short steps (business, city, needs, pages, timeline, budget, name) → WhatsApp brief.
 - **Services**: WhatsApp + Google setup and add-ons → business name, city → WhatsApp.
+- **Reel & video editing / Social media management**: summary from `src/data/services/` (prices from `prices.ts`),
+  a link to the service page, or business name, city → WhatsApp.
 - **Talk to the team / unknown typed question** → the question, pre-typed for WhatsApp.
 
 ## Changing things

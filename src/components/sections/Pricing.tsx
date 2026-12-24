@@ -26,7 +26,7 @@ export function Pricing() {
             intro={
               <>
                 Same simple pricing for every niche. Pick a tier, pay once, and own a website that looks like it cost three times as
-                much. <span className="font-medium text-ink">No hidden charges, no monthly fees.</span>
+                much. <span className="font-medium text-ink">No hidden charges, no monthly website fees.</span>
               </>
             }
           />

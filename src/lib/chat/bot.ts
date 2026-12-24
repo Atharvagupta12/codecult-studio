@@ -2,6 +2,10 @@ import { FAQS } from "@/data/faq";
 import { SAMPLE_GUIDE } from "@/data/sample-guide";
 import { SAMPLES, SERVICES, TIERS, type Tier } from "@/data/samples";
 import { ABOUT_MANIFESTO, ADDONS, ALWAYS_INCLUDED, EXTRA, INCLUDED, PRICING_ROWS, PROCESS_STEPS, WA_SETUP_GROUPS } from "@/data/site-content";
+import { servicePath } from "@/data/services";
+import { CONTENT_CARE, REEL_FROM, REEL_PACKS, REVISION_ROUNDS } from "@/data/services/prices";
+import { socialMediaManagement } from "@/data/services/social-media-management";
+import { videoEditing } from "@/data/services/video-editing";
 import { SITE } from "@/lib/site";
 import type { Block, Flow, HandoffInput, Option, Reply } from "./types";
 
@@ -24,6 +28,8 @@ export const HOME_OPTIONS: Option[] = [
   { label: "✦ Suggest a design for my business", action: "find", kind: "primary" },
   { label: "Prices & plans", action: "pricing" },
   { label: "I want a custom website", action: "custom" },
+  { label: "Reel & video editing", action: "video" },
+  { label: "Social media management", action: "social" },
   { label: `WhatsApp + Google setup`, action: "setup" },
   { label: "Logo, posters, SEO & domain", action: "addons" },
   { label: "How it works", action: "process" },
@@ -197,6 +203,37 @@ function setup(): Reply {
   );
 }
 
+function video(): Reply {
+  const packs = REEL_PACKS.map((p) => `- **${p.reels === 1 ? "1 reel" : `${p.reels} reels`} · ${p.price}**`).join("\n");
+  return reply(
+    [
+      text(
+        `**Video editing · Reels from ${REEL_FROM}**\nPremium reel edits for businesses and creators: cinematic ads, café and gym promos, creator reels and motion graphics.\n\n**Reel Pack**\n${packs}\n\nEditing only: you shoot, we edit. ${REVISION_ROUNDS} revision rounds, delivered in 4K or 1080p, ready for Instagram.`,
+      ),
+    ],
+    [
+      { label: "See our reels & details", action: "link", href: servicePath(videoEditing.slug), kind: "primary" },
+      { label: "Get my reel edited", action: "service", value: "video" },
+      MENU,
+    ],
+  );
+}
+
+function social(): Reply {
+  return reply(
+    [
+      text(
+        `**Social media management · ${CONTENT_CARE.name} ${CONTENT_CARE.price}${CONTENT_CARE.unit}**\nYou run your business, we run your brand online.\n\n${list(socialMediaManagement.pricing.included ?? [])}\n\nYou film about 10 minutes a week from our shot list; we create and post the rest. Billed monthly, ${CONTENT_CARE.advance} in advance, no long-term lock-in.`,
+      ),
+    ],
+    [
+      { label: "See how it works", action: "link", href: servicePath(socialMediaManagement.slug), kind: "primary" },
+      { label: "Plan my content", action: "service", value: "social" },
+      MENU,
+    ],
+  );
+}
+
 const ADDON_LABELS: Record<(typeof ADDONS)[number]["key"], string> = {
   seo: "Get SEO setup",
   logo: "Get a logo",
@@ -287,6 +324,8 @@ const STEPS: Record<Flow["kind"], Step[]> = {
 
 const SERVICE_NAMES: Record<string, string> = {
   setup: `WhatsApp Business + Google profile setup (${SERVICES.whatsappGoogle})`,
+  video: `Video Editing (Reel Pack, from ${REEL_FROM})`,
+  social: `Social Media Management (${CONTENT_CARE.name}, ${CONTENT_CARE.price}${CONTENT_CARE.unit})`,
   ...Object.fromEntries(ADDONS.map((a) => [a.key, `${a.msg} (from ${a.price})`])),
 };
 
@@ -363,6 +402,8 @@ const TOPICS: { action: string; value?: string; words: string[] }[] = [
   { action: "custom", words: ["custom", "online store", "ecommerce", "e-commerce", "payment gateway", "booking system", "portal", "login", "app ", "multi branch", "real estate", "school", "coaching"] },
   { action: "pricing", words: ["price", "pricing", "cost", "kitna", "kitne ka", "kitne me", "kitne mein", "charge", "rate", "fees", "fee ", "budget", "paisa", "paise", "rupee", "rs ", "plan", "package", "essential", "signature", "premium"] },
   { action: "setup", words: ["google", "maps", "gmb", "business profile", "listing", "whatsapp business", "catalogue on whatsapp"] },
+  { action: "video", words: ["reel", "reels", "video edit", "video editing", "editing", "editor", "edit my video", "shorts", "motion graphics"] },
+  { action: "social", words: ["social media", "smm", "manage my instagram", "instagram manage", "handle my instagram", "content calendar", "posting", "followers", "page manage"] },
   { action: "addons", words: ["logo", "poster", "thumbnail", "seo", "banner", "creative", "social media post"] },
   { action: "faq", value: "domain", words: ["domain", ".com", ".in", "url", "website name", "web address"] },
   { action: "faq", value: "every month", words: ["monthly", "hosting", "renewal", "every month", "har mahine", "maintenance"] },
@@ -462,6 +503,10 @@ function route(action: string, value?: string): Reply {
       return extras();
     case "setup":
       return setup();
+    case "video":
+      return video();
+    case "social":
+      return social();
     case "addons":
       return addons();
     case "process":

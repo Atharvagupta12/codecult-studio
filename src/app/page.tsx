@@ -11,6 +11,7 @@ import { CustomBand } from "@/components/sections/CustomBand";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Pricing } from "@/components/sections/Pricing";
+import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { Process } from "@/components/sections/Process";
 import { WhatsAppSetup } from "@/components/sections/WhatsAppSetup";
 import { WhyUs } from "@/components/sections/WhyUs";
@@ -32,6 +33,7 @@ export default function Home() {
       <main>
         <Hero />
         <NicheMarquee />
+        <ServicesOverview />
         <WhyUs />
         <Work />
         <Pricing />

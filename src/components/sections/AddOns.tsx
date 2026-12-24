@@ -11,7 +11,7 @@ import { GoogleG } from "./WhatsAppSetup";
 
 export function AddOns() {
   return (
-    <section aria-labelledby="addons-title" className="px-5 pb-16 sm:px-8 sm:pb-24">
+    <section id="addons" aria-labelledby="addons-title" className="scroll-mt-10 px-5 pb-16 sm:px-8 sm:pb-24">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="flex flex-col justify-between gap-3 border-t border-line pt-8 sm:flex-row sm:items-end sm:pt-10">
           <h2 id="addons-title" className="text-[clamp(2rem,4vw,3.4rem)] font-medium leading-none tracking-[-0.04em]">

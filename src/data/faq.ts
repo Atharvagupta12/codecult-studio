@@ -1,4 +1,5 @@
 import { SERVICES, TIERS } from "./samples";
+import { CONTENT_CARE } from "./services/prices";
 
 /** Questions shown in the FAQ section (also published to Google as FAQ data). */
 export const FAQS: [string, string][] = [
@@ -16,7 +17,7 @@ export const FAQS: [string, string][] = [
   ],
   [
     "Do I have to pay anything every month?",
-    "No. Hosting is free and there are no monthly fees from us. The only recurring cost is your domain's yearly renewal, which you pay to the domain company.",
+    `Not for your website. Hosting is free and there are no monthly website fees from us. The only recurring cost is your domain's yearly renewal, which you pay to the domain company. Monthly payments only apply if you choose our social media management (${CONTENT_CARE.name}, ${CONTENT_CARE.price}${CONTENT_CARE.unit}).`,
   ],
   ["How do payments work?", "50% to start and 50% when your website goes live. UPI or bank transfer, whichever is easier for you."],
   [

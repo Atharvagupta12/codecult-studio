@@ -3,20 +3,26 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import { SITE, waLink } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { SITE } from "@/lib/site";
+import { MobileServices, ServicesMenu } from "./nav/ServicesMenu";
+import { SiteLink } from "./nav/SiteLink";
+import { waForPage } from "./nav/wa-for-page";
 import { ArrowUpRightIcon, WhatsAppIcon } from "./ui/icons";
 
+/** Home-page sections. "Services" opens the services menu instead of jumping to a section. */
 const LINKS = [
   { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: "#pricing", label: "Pricing" },
   { href: "#about", label: "About" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function Logo({ className = "" }: { className?: string }) {
+  const home = usePathname() === "/";
   return (
-    <a href="#top" className={`group flex items-center gap-2.5 ${className}`} aria-label="CodeCult Studio home">
+    <SiteLink href={home ? "#top" : "/"} className={`group flex items-center gap-2.5 ${className}`} aria-label="CodeCult Studio home">
       <span className="relative grid size-8 place-items-center overflow-hidden rounded-[9px] bg-ember text-ink">
         <span className="font-serif text-[22px] italic leading-none -translate-y-[1px]">c</span>
         <span className="absolute bottom-[7px] right-[7px] size-[5px] rounded-full bg-ink" />
@@ -24,7 +30,7 @@ export function Logo({ className = "" }: { className?: string }) {
       <span className="text-[17px] font-semibold tracking-[-0.03em]">
         CodeCult <span className="font-serif text-[19px] font-normal italic tracking-normal text-cream/60">Studio</span>
       </span>
-    </a>
+    </SiteLink>
   );
 }
 
@@ -51,6 +57,14 @@ export function Nav() {
   // Close the menu if this route gets hidden by a navigation
   useLayoutEffect(() => () => setOpen(false), []);
 
+  // …or when the page changes under a shared layout (/services/*)
+  const pathname = usePathname();
+  const [path, setPath] = useState(pathname);
+  if (path !== pathname) {
+    setPath(pathname);
+    setOpen(false);
+  }
+
   return (
     <>
       <motion.header
@@ -68,18 +82,22 @@ export function Nav() {
           <Logo />
 
           <ul className="hidden items-center gap-1 md:flex">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="relative rounded-full px-4 py-2 text-[14px] text-cream/65 transition-colors hover:bg-cream/[0.06] hover:text-cream">
-                  {l.label}
-                </a>
-              </li>
-            ))}
+            {LINKS.map((l) =>
+              l.label === "Services" ? (
+                <ServicesMenu key={l.href} />
+              ) : (
+                <li key={l.href}>
+                  <SiteLink href={l.href} className="relative rounded-full px-4 py-2 text-[14px] text-cream/65 transition-colors hover:bg-cream/[0.06] hover:text-cream">
+                    {l.label}
+                  </SiteLink>
+                </li>
+              ),
+            )}
           </ul>
 
           <div className="flex items-center gap-2">
             <a
-              href={waLink()}
+              href={waForPage(pathname)}
               target="_blank"
               rel="noopener"
               className="group hidden h-11 items-center gap-2 rounded-full bg-cream pl-4 pr-1.5 text-[14px] font-semibold text-ink transition-transform hover:scale-[1.03] sm:inline-flex"
@@ -114,7 +132,8 @@ export function Nav() {
             animate={{ clipPath: "circle(150% at 92% 4%)" }}
             exit={{ clipPath: "circle(0% at 92% 4%)" }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-ink-2 px-6 pb-10 pt-28 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-10 overflow-y-auto overscroll-contain bg-ink-2 px-6 pb-10 pt-28 md:hidden"
+            data-lenis-prevent
           >
             <ul className="flex flex-col gap-1">
               {LINKS.map((l, i) => (
@@ -124,16 +143,20 @@ export function Nav() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <a href={l.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-1 font-serif text-[56px] leading-[1.05]">
-                    <span className="font-mono text-xs text-mute">0{i + 1}</span>
-                    {l.label}
-                  </a>
+                  {l.label === "Services" ? (
+                    <MobileServices index={i} onNavigate={() => setOpen(false)} />
+                  ) : (
+                    <SiteLink href={l.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-1 font-serif text-[56px] leading-[1.05]">
+                      <span className="font-mono text-xs text-mute">0{i + 1}</span>
+                      {l.label}
+                    </SiteLink>
+                  )}
                 </motion.li>
               ))}
             </ul>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="flex flex-col gap-4">
               <a
-                href={waLink()}
+                href={waForPage(pathname)}
                 target="_blank"
                 rel="noopener"
                 className="flex h-14 items-center justify-center gap-2 rounded-full bg-wa text-[16px] font-semibold text-ink"

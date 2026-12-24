@@ -1,11 +1,14 @@
-import { SERVICES, TIERS } from "@/data/samples";
+import { SERVICES } from "@/data/samples";
+import { ALL_SERVICES } from "@/data/services";
+import { shortPrice } from "@/data/services/price-text";
 import { SITE, waLink } from "@/lib/site";
 import { Logo } from "./Nav";
+import { SiteLink } from "./nav/SiteLink";
 
 const EXPLORE = [
   ["Sample websites", "#work"],
   ["Pricing", "#pricing"],
-  ["WhatsApp + Google", "#services"],
+  ["All services", "/services"],
   ["How it works", "#process"],
   ["About", "#about"],
   ["FAQ", "#faq"],
@@ -18,22 +21,25 @@ export function Footer() {
         <div className="flex flex-col gap-5">
           <Logo />
           <p className="max-w-[22rem] text-[15px] leading-relaxed text-cream/50">
-            Websites, WhatsApp and Google setup for local businesses. Designed and developed in-house.
+            Websites, reels, social media and WhatsApp + Google setup for local businesses. Designed and made in-house.
           </p>
         </div>
         <FooterCol title="Explore">
           {EXPLORE.map(([l, h]) => (
-            <a key={h} href={h} className="hover:text-cream">
+            <SiteLink key={h} href={h} className="hover:text-cream">
               {l}
-            </a>
+            </SiteLink>
           ))}
         </FooterCol>
         <FooterCol title="Services">
-          <span>Websites from {TIERS.Essential.price}</span>
-          <span>WhatsApp + Google {SERVICES.whatsappGoogle}</span>
-          <span>SEO setup from {SERVICES.seo}</span>
-          <span>Logo design from {SERVICES.logo}</span>
-          <span>Posters from {SERVICES.poster}</span>
+          {ALL_SERVICES.map((c) => (
+            <SiteLink key={c.key} href={c.href} className="hover:text-cream">
+              {c.short} <span className="text-cream/35">{shortPrice(c)}</span>
+            </SiteLink>
+          ))}
+          <SiteLink href="#addons" className="hover:text-cream">
+            SEO, logo &amp; posters <span className="text-cream/35">from {SERVICES.poster}</span>
+          </SiteLink>
         </FooterCol>
         <FooterCol title="Contact">
           <a href={waLink()} target="_blank" rel="noopener" className="hover:text-cream">

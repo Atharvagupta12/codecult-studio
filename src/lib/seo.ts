@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FAQS } from "@/data/faq";
 import { SERVICES, TIERS, type SampleSite } from "@/data/samples";
+import { CONTENT_CARE, REEL_PACKS } from "@/data/services/prices";
 import { SITE } from "./site";
 
 /**
@@ -64,12 +65,14 @@ export function businessJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: "Indore", addressRegion: "Madhya Pradesh", addressCountry: "IN" },
     areaServed: { "@type": "Country", name: "India" },
     sameAs: [SITE.instagram],
-    knowsAbout: ["Web design", "Web development", "UI/UX design", "SEO", "WhatsApp Business", "Google Business Profile"],
+    knowsAbout: ["Web design", "Web development", "UI/UX design", "SEO", "WhatsApp Business", "Google Business Profile", "Video editing", "Social media management"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Website & business setup services",
+      name: "Websites, video editing, social media & business setup",
       itemListElement: [
         ...tiers,
+        ...REEL_PACKS.map((p) => ({ "@type": "Offer", name: `Reel editing · ${p.reels === 1 ? "1 reel" : `${p.reels} reels`}`, price: p.amount, priceCurrency: "INR" })),
+        { "@type": "Offer", name: `Social media management · ${CONTENT_CARE.name} (monthly)`, price: CONTENT_CARE.amount, priceCurrency: "INR" },
         { "@type": "Offer", name: "WhatsApp Business + Google profile setup", price: Number(SERVICES.whatsappGoogle.replace(/\D/g, "")), priceCurrency: "INR" },
         { "@type": "Offer", name: "SEO setup", price: Number(SERVICES.seo.replace(/\D/g, "")), priceCurrency: "INR" },
         { "@type": "Offer", name: "Logo design", price: Number(SERVICES.logo.replace(/\D/g, "")), priceCurrency: "INR" },

@@ -17,7 +17,7 @@ export function WhatsAppSetup() {
     <section id="services" className="relative scroll-mt-10 overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 size-[700px] -translate-x-1/2 rounded-full bg-wa/[0.07] blur-[140px]" />
       <div className="relative mx-auto max-w-[1400px]">
-        <SectionHeading index="04" label="Service 02 · WhatsApp + Google" title="Get found on Google." italic="Get orders on WhatsApp." />
+        <SectionHeading index="04" label="Service 04 · WhatsApp + Google" title="Get found on Google." italic="Get orders on WhatsApp." />
 
         <div className="mt-10 grid items-center gap-12 sm:mt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
           {/* Copy */}
